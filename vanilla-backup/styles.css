@@ -1,0 +1,634 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --bg: #0f1419;
+  --surface: #1a2129;
+  --surface-2: #232c36;
+  --primary: #0b6e4f;
+  --primary-light: #14a373;
+  --accent: #f5b700;
+  --danger: #d64545;
+  --text: #f1f5f9;
+  --text-dim: #94a3b8;
+  --border: #2d3845;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 16px;
+  padding-bottom: 32px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 8px 0;
+}
+
+.header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.header .back-btn {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: transform 0.05s, opacity 0.15s;
+}
+
+button:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  padding: 14px 20px;
+  font-size: 16px;
+  width: 100%;
+}
+
+.btn-primary:hover { background: var(--primary-light); }
+
+.btn-secondary {
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 12px 16px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-dim);
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 16px;
+  font-family: inherit;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primary-light);
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--text-dim);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.field { margin-bottom: 16px; }
+
+.card {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+}
+
+.match-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.match-list-item .info { flex: 1; }
+.match-list-item .info .teams { font-weight: 600; font-size: 15px; }
+.match-list-item .info .meta { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+.match-list-item .status {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  margin-left: 8px;
+  text-transform: uppercase;
+}
+.match-list-item .status.live { background: var(--accent); color: #000; }
+.match-list-item .status.done { background: var(--primary); color: white; }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-dim);
+}
+
+.empty-state .icon { font-size: 48px; margin-bottom: 12px; }
+
+/* Scoring screen */
+.scoreboard {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+  color: white;
+}
+
+.scoreboard .teams-row {
+  font-size: 12px;
+  opacity: 0.9;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.scoreboard .score-big {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.scoreboard .overs {
+  font-size: 14px;
+  opacity: 0.95;
+}
+
+.scoreboard .target {
+  font-size: 12px;
+  margin-top: 6px;
+  opacity: 0.9;
+}
+
+.batsmen-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.batsman {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.batsman.on-strike { border-color: var(--accent); background: var(--surface-2); }
+
+.batsman .name {
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.batsman .name .strike-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+.batsman .stats {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.batsman .runs { color: var(--text); font-weight: 700; }
+
+.bowler-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bowler-card .label-small { font-size: 11px; color: var(--text-dim); text-transform: uppercase; }
+.bowler-card .name { font-size: 14px; font-weight: 600; }
+.bowler-card .stats { font-size: 13px; color: var(--text-dim); }
+
+.this-over {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.this-over .label-small { font-size: 11px; color: var(--text-dim); text-transform: uppercase; margin-bottom: 6px; }
+.this-over .balls { display: flex; gap: 6px; flex-wrap: wrap; }
+.this-over .ball {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+.this-over .ball.four { background: var(--primary-light); color: white; }
+.this-over .ball.six { background: var(--accent); color: #000; }
+.this-over .ball.wicket { background: var(--danger); color: white; }
+.this-over .ball.dot { color: var(--text-dim); }
+
+.run-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.run-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 18px;
+  font-size: 22px;
+  font-weight: 700;
+  border-radius: 10px;
+}
+
+.run-btn.four { background: var(--primary); border-color: var(--primary-light); color: white; }
+.run-btn.six { background: var(--accent); border-color: var(--accent); color: #000; }
+.run-btn.wicket { background: var(--danger); border-color: var(--danger); color: white; font-size: 18px; }
+.run-btn.extras { background: #5a4cad; border-color: #6e60c0; color: white; font-size: 18px; }
+.run-btn.small { padding: 12px; font-size: 16px; }
+.run-btn.selected { outline: 2px solid var(--primary-light); }
+
+.action-btn.disabled { opacity: 0.4; pointer-events: none; }
+
+.batsman .sub-stats { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+
+.bowler-card .stats { margin-top: 2px; }
+
+.toggle-pill {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.toggle-pill.on { background: var(--primary-light); color: white; }
+.toggle-pill.off { background: var(--surface); color: var(--text-dim); border: 1px solid var(--border); }
+
+.toggle-row { justify-content: space-between; }
+
+.extras-runs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.edit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.ball.extra {
+  background: #5a4cad;
+  color: white;
+  flex-direction: column;
+  font-size: 10px;
+  line-height: 1;
+  gap: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ball.extra .extra-label { font-weight: 700; }
+.ball.extra .extra-runs { font-size: 9px; opacity: 0.9; }
+
+.action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.action-btn {
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 12px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+
+.modal {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 20px;
+  max-width: 400px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+}
+
+.modal h2 {
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+.modal .modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.modal .modal-actions button { flex: 1; }
+
+.player-list { margin: 10px 0; }
+.player-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+.player-row input { flex: 1; }
+.player-row .remove-btn {
+  background: var(--surface-2);
+  color: var(--danger);
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  font-size: 18px;
+}
+
+.team-section { margin-bottom: 20px; }
+.team-section h3 { font-size: 15px; margin-bottom: 10px; color: var(--text); }
+
+.option-list .option-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.option-list .option-row.selected {
+  border-color: var(--primary-light);
+  background: rgba(20, 163, 115, 0.15);
+}
+
+.option-list .option-row input[type="radio"] { width: auto; }
+
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  z-index: 200;
+  font-size: 14px;
+  animation: toast-in 0.2s ease-out;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.innings-banner {
+  background: var(--accent);
+  color: #000;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+/* Mini scoreboard for summary view */
+.mini-scoreboard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.mini-scoreboard .teams-row { font-size: 13px; color: var(--text-dim); flex: 1; }
+.mini-scoreboard .score-mid { font-size: 22px; font-weight: 700; }
+.mini-scoreboard .overs-small { font-size: 13px; color: var(--text-dim); }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 4px;
+  border: 1px solid var(--border);
+}
+.tabs .tab {
+  flex: 1;
+  background: transparent;
+  color: var(--text-dim);
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 7px;
+  border: none;
+}
+.tabs .tab.active {
+  background: var(--primary);
+  color: white;
+}
+.tabs.innings-tabs .tab {
+  font-size: 12px;
+  padding: 8px;
+}
+
+/* Commentary */
+.commentary { padding-bottom: 8px; }
+
+.over-divider {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 14px 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.over-divider-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.over-divider-meta {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.commentary-row {
+  display: flex;
+  gap: 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+.commentary-row:last-child { border-bottom: none; }
+
+.commentary-row .pill {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface-2);
+  color: var(--text);
+}
+.commentary-row .pill.dot { color: var(--text-dim); }
+.commentary-row .pill.four { background: var(--primary-light); color: white; }
+.commentary-row .pill.six { background: var(--accent); color: #000; }
+.commentary-row .pill.wicket { background: var(--danger); color: white; }
+.commentary-row .pill.extra { background: #5a4cad; color: white; font-size: 10px; }
+
+.commentary-body { flex: 1; min-width: 0; }
+.commentary-header {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+.commentary-header .ball-num {
+  color: var(--text-dim);
+  font-weight: 600;
+  min-width: 28px;
+}
+.commentary-header .ball-meta {
+  color: var(--text);
+  flex: 1;
+  font-size: 12px;
+}
+.commentary-header .ball-score {
+  color: var(--text-dim);
+  font-weight: 600;
+  font-size: 12px;
+}
+.commentary-text {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+/* Overs list */
+.overs-list { padding-bottom: 8px; }
+
+.over-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.over-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+.over-card-num { font-weight: 700; font-size: 14px; }
+.over-card-bowler { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+.over-card-totals { text-align: right; }
+.over-card-runs { font-weight: 700; font-size: 14px; }
+.over-card-wkts { font-size: 11px; color: var(--danger); margin-top: 2px; font-weight: 600; }
+
+.over-card .balls { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.full-scorecard h4 { font-size: 13px; color: var(--text-dim); margin: 10px 0 6px; text-transform: uppercase; }
+.full-scorecard table { width: 100%; font-size: 13px; border-collapse: collapse; }
+.full-scorecard th { text-align: left; color: var(--text-dim); padding: 6px 4px; font-size: 11px; text-transform: uppercase; font-weight: 600; border-bottom: 1px solid var(--border); }
+.full-scorecard td { padding: 8px 4px; border-bottom: 1px solid var(--border); }
+.full-scorecard tr:last-child td { border-bottom: none; }
+.full-scorecard td.num, .full-scorecard th.num { text-align: right; }
+.full-scorecard .out-info { color: var(--text-dim); font-size: 11px; }
