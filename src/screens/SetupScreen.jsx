@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useMatchStore } from '../store/MatchStore.jsx';
+import { useMatchStore, useRoster } from '../store/MatchStore.jsx';
 import { useToast } from '../components/Toast.jsx';
 import Header from '../components/Header.jsx';
 import { VIEWS } from '../App.jsx';
@@ -19,6 +19,7 @@ const DEFAULT_SETUP = {
 export default function SetupScreen({ onNavigate }) {
   const [setup, setSetup] = useState(DEFAULT_SETUP);
   const { actions } = useMatchStore();
+  const roster = useRoster();
   const toast = useToast();
 
   const update = (patch) => setSetup((s) => ({ ...s, ...patch }));
@@ -33,6 +34,8 @@ export default function SetupScreen({ onNavigate }) {
     if (pa.length < 2) return toast(`Add at least 2 players for ${a}`);
     if (pb.length < 2) return toast(`Add at least 2 players for ${b}`);
     if (!setup.overs || setup.overs < 1) return toast('Set overs');
+
+    actions.ensurePlayers([...pa, ...pb]);
 
     const m = actions.createMatch({
       teamA: a,
@@ -106,11 +109,15 @@ export default function SetupScreen({ onNavigate }) {
         teamName={setup.teamA}
         players={setup.playersA}
         onChange={(playersA) => update({ playersA })}
+        roster={roster}
+        otherTeamNames={setup.playersB}
       />
       <PlayersCard
         teamName={setup.teamB}
         players={setup.playersB}
         onChange={(playersB) => update({ playersB })}
+        roster={roster}
+        otherTeamNames={setup.playersA}
       />
 
       <button className="btn-primary" onClick={startMatch}>Start Match</button>

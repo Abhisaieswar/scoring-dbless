@@ -41,6 +41,13 @@ export default function HomeScreen({ onNavigate }) {
       <button className="btn-primary" onClick={() => onNavigate(VIEWS.SETUP)}>
         + New Match
       </button>
+      <button
+        className="btn-secondary"
+        style={{ width: '100%', marginTop: 8 }}
+        onClick={() => onNavigate(VIEWS.ROSTER)}
+      >
+        👥 Manage Players
+      </button>
 
       <div style={{ marginTop: 20 }}>
         {sorted.length === 0 ? (

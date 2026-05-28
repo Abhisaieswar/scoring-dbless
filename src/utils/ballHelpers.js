@@ -13,7 +13,7 @@ export const ballPillClass = (b) => {
 };
 
 export const ballLabel = (b) => {
-  if (b.type === 'wicket') return 'W';
+  if (b.type === 'wicket') return b.runs > 0 ? `W+${b.runs}` : 'W';
   if (b.type === 'extra') {
     const isWideOrNB = b.extraType === 'wide' || b.extraType === 'noBall';
     const showRuns = isWideOrNB ? b.runs > 1 : b.runs > 0;

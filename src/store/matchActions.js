@@ -234,18 +234,25 @@ export const recordWicket = (
   if (m.status === 'done' || inn.completed) return { match };
   if (!batsmanOut) return { match, error: 'Pick a batsman' };
 
+  // Capture who actually faced this delivery BEFORE any strike swap from
+  // completed runs. Runs and the "ball faced" count belong to that batter.
+  const strikerAtBall = inn.strikerName;
+
   if (runsBeforeWicket > 0) {
     inn.runs += runsBeforeWicket;
     inn.bowlers[inn.currentBowlerName].runs += runsBeforeWicket;
-    inn.batsmen[inn.strikerName].runs += runsBeforeWicket;
+    inn.batsmen[strikerAtBall].runs += runsBeforeWicket;
     if (runsBeforeWicket % 2 === 1) swapStrike(inn);
   }
 
   inn.balls += 1;
   inn.wickets += 1;
 
+  // The striker faced the delivery — credit them the ball faced, even if the
+  // run-out claimed the non-striker.
+  inn.batsmen[strikerAtBall].balls += 1;
+
   const outRec = inn.batsmen[batsmanOut];
-  outRec.balls += 1;
   outRec.out = true;
   outRec.howOut = formatDismissal(dismissalType, inn.currentBowlerName);
 
@@ -268,7 +275,7 @@ export const recordWicket = (
     dismissalType,
     outName: batsmanOut,
     howOut: outRec.howOut,
-    striker: inn.strikerName,
+    striker: strikerAtBall,
     bowler: inn.currentBowlerName,
     over: inn.overs,
     ballInOver: inn.balls,

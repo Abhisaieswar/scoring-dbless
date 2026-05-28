@@ -3,16 +3,25 @@ import HomeScreen from './screens/HomeScreen.jsx';
 import SetupScreen from './screens/SetupScreen.jsx';
 import ScoringScreen from './screens/ScoringScreen.jsx';
 import SummaryScreen from './screens/SummaryScreen.jsx';
+import RosterScreen from './screens/RosterScreen.jsx';
 
-const VIEWS = { HOME: 'home', SETUP: 'setup', SCORING: 'scoring', SUMMARY: 'summary' };
+const VIEWS = {
+  HOME: 'home',
+  SETUP: 'setup',
+  SCORING: 'scoring',
+  SUMMARY: 'summary',
+  ROSTER: 'roster',
+};
 
 // Hash-route encoding so refreshes land back on the same screen.
 //   #/                       -> home
 //   #/setup                  -> setup
+//   #/roster                 -> roster
 //   #/match/<id>             -> scoring
 //   #/match/<id>/summary     -> summary
 const viewToHash = (view, matchId) => {
   if (view === VIEWS.SETUP) return '#/setup';
+  if (view === VIEWS.ROSTER) return '#/roster';
   if (view === VIEWS.SCORING && matchId) return `#/match/${matchId}`;
   if (view === VIEWS.SUMMARY && matchId) return `#/match/${matchId}/summary`;
   return '#/';
@@ -22,6 +31,7 @@ const parseHash = (hash) => {
   const path = (hash || '').replace(/^#/, '') || '/';
   if (path === '/' || path === '') return { view: VIEWS.HOME, matchId: null };
   if (path === '/setup') return { view: VIEWS.SETUP, matchId: null };
+  if (path === '/roster') return { view: VIEWS.ROSTER, matchId: null };
   const m = path.match(/^\/match\/([^/]+)(\/summary)?\/?$/);
   if (m) {
     return { view: m[2] ? VIEWS.SUMMARY : VIEWS.SCORING, matchId: m[1] };
@@ -53,6 +63,7 @@ export default function App() {
   }, []);
 
   if (view === VIEWS.SETUP) return <SetupScreen onNavigate={navigate} />;
+  if (view === VIEWS.ROSTER) return <RosterScreen onNavigate={navigate} />;
   if (view === VIEWS.SCORING) return <ScoringScreen matchId={matchId} onNavigate={navigate} />;
   if (view === VIEWS.SUMMARY) return <SummaryScreen matchId={matchId} onNavigate={navigate} />;
   return <HomeScreen onNavigate={navigate} />;

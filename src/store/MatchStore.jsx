@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { loadMatches, saveMatches, clearAllMatches, loadUndoStacks, saveUndoStacks } from './storage.js';
+import { loadMatches, saveMatches, clearAllMatches, loadUndoStacks, saveUndoStacks, loadRoster, saveRoster } from './storage.js';
 import * as A from './matchActions.js';
 import { useToast } from '../components/Toast.jsx';
 
@@ -7,8 +7,19 @@ const MatchStoreContext = createContext(null);
 
 const UNDO_LIMIT = 30;
 
+const normalizePlayerName = (name) => String(name || '').trim();
+
+const playerExists = (roster, name) => {
+  const lower = name.toLowerCase();
+  return roster.some((p) => p.name.toLowerCase() === lower);
+};
+
+const newPlayerId = () =>
+  'p_' + Date.now().toString(36) + '_' + Math.floor(Math.random() * 1e6).toString(36);
+
 export function MatchStoreProvider({ children }) {
   const [matches, setMatches] = useState(() => loadMatches());
+  const [roster, setRoster] = useState(() => loadRoster());
   const toast = useToast();
   // matchId -> [previous match snapshots]. Mirrored to localStorage so undo
   // history survives a page refresh.
@@ -19,6 +30,10 @@ export function MatchStoreProvider({ children }) {
   useEffect(() => {
     saveMatches(matches);
   }, [matches]);
+
+  useEffect(() => {
+    saveRoster(roster);
+  }, [roster]);
 
   // Drop persisted undo stacks for matches that no longer exist (e.g. deleted in a previous session).
   useEffect(() => {
@@ -112,6 +127,46 @@ export function MatchStoreProvider({ children }) {
         clearAllMatches();
         setUndoVersion((v) => v + 1);
       },
+      addPlayer: (name) => {
+        const trimmed = normalizePlayerName(name);
+        if (!trimmed) return null;
+        let existing = null;
+        setRoster((prev) => {
+          existing = prev.find((p) => p.name.toLowerCase() === trimmed.toLowerCase()) || null;
+          if (existing) return prev;
+          return [...prev, { id: newPlayerId(), name: trimmed }];
+        });
+        return existing;
+      },
+      renamePlayer: (id, newName) => {
+        const trimmed = normalizePlayerName(newName);
+        if (!trimmed) return;
+        setRoster((prev) => {
+          const dup = prev.find(
+            (p) => p.id !== id && p.name.toLowerCase() === trimmed.toLowerCase(),
+          );
+          if (dup) {
+            toast('Another player already has that name');
+            return prev;
+          }
+          return prev.map((p) => (p.id === id ? { ...p, name: trimmed } : p));
+        });
+      },
+      removePlayer: (id) => {
+        setRoster((prev) => prev.filter((p) => p.id !== id));
+      },
+      ensurePlayers: (names) => {
+        setRoster((prev) => {
+          let next = prev;
+          for (const raw of names) {
+            const trimmed = normalizePlayerName(raw);
+            if (!trimmed) continue;
+            if (playerExists(next, trimmed)) continue;
+            next = [...next, { id: newPlayerId(), name: trimmed }];
+          }
+          return next;
+        });
+      },
       addRun: (matchId, runs) =>
         applyAction(matchId, (m) => A.addRun(m, runs)),
       recordExtra: (matchId, payload) =>
@@ -150,8 +205,8 @@ export function MatchStoreProvider({ children }) {
   );
 
   const value = useMemo(
-    () => ({ matches, actions }),
-    [matches, actions],
+    () => ({ matches, roster, actions }),
+    [matches, roster, actions],
   );
 
   return (
@@ -171,3 +226,5 @@ export const useMatch = (matchId) => {
   const { matches } = useMatchStore();
   return matches.find((m) => m.id === matchId) || null;
 };
+
+export const useRoster = () => useMatchStore().roster;

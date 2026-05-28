@@ -1,7 +1,13 @@
 import { EXTRA_SHORT } from '../utils/ballHelpers.js';
 
 function BallChip({ b }) {
-  if (b.type === 'wicket') return <div className="ball wicket">W</div>;
+  if (b.type === 'wicket') {
+    return (
+      <div className="ball wicket">
+        {b.runs > 0 ? `W+${b.runs}` : 'W'}
+      </div>
+    );
+  }
   if (b.type === 'extra') {
     const isWideOrNB = b.extraType === 'wide' || b.extraType === 'noBall';
     const showRuns = isWideOrNB ? b.runs > 1 : b.runs > 0;

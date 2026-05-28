@@ -411,6 +411,8 @@ label {
   align-items: center;
 }
 .player-row input { flex: 1; }
+.player-row .autocomplete { flex: 1; }
+.player-row .autocomplete input { width: 100%; }
 .player-row .remove-btn {
   background: var(--surface-2);
   color: var(--danger);
@@ -418,6 +420,57 @@ label {
   border: 1px solid var(--border);
   font-size: 18px;
 }
+
+.autocomplete { position: relative; }
+.autocomplete-suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  z-index: 50;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.autocomplete-suggestion {
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+}
+.autocomplete-suggestion:last-child { border-bottom: none; }
+.autocomplete-suggestion.highlighted,
+.autocomplete-suggestion:hover {
+  background: rgba(20, 163, 115, 0.15);
+  color: var(--text);
+}
+
+.roster-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+.roster-row .name { flex: 1; font-size: 14px; }
+.roster-row input { flex: 1; }
+.roster-row .roster-actions { display: flex; gap: 6px; }
+.roster-row .icon-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.roster-row .icon-btn.danger { color: var(--danger); }
 
 .team-section { margin-bottom: 20px; }
 .team-section h3 { font-size: 15px; margin-bottom: 10px; color: var(--text); }

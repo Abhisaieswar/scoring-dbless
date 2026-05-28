@@ -2,6 +2,7 @@
 
 const STORAGE_KEY = 'cricket_scorer_matches_v1';
 const UNDO_KEY = 'cricket_scorer_undo_v1';
+const ROSTER_KEY = 'cricket_scorer_roster_v1';
 
 export const loadMatches = () => {
   try {
@@ -36,4 +37,17 @@ export const saveUndoStacks = (stacks) => {
   } catch {
     // Quota exceeded — silently drop. Undo is a nice-to-have.
   }
+};
+
+export const loadRoster = () => {
+  try {
+    const raw = localStorage.getItem(ROSTER_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+};
+
+export const saveRoster = (roster) => {
+  localStorage.setItem(ROSTER_KEY, JSON.stringify(roster));
 };
