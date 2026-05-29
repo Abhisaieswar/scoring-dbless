@@ -9,8 +9,8 @@ import PlayersCard from '../components/PlayersCard.jsx';
 const DEFAULT_SETUP = {
   teamA: 'Team A',
   teamB: 'Team B',
-  playersA: ['', '', ''],
-  playersB: ['', '', ''],
+  playersA: [],
+  playersB: [],
   overs: 5,
   battingFirst: 'A',
   extrasConfig: { wide: true, noBall: true, bye: true, legBye: true },
@@ -109,6 +109,7 @@ export default function SetupScreen({ onNavigate }) {
         teamName={setup.teamA}
         players={setup.playersA}
         onChange={(playersA) => update({ playersA })}
+        onAddToRoster={(name) => actions.addPlayer(name)}
         roster={roster}
         otherTeamNames={setup.playersB}
       />
@@ -116,6 +117,7 @@ export default function SetupScreen({ onNavigate }) {
         teamName={setup.teamB}
         players={setup.playersB}
         onChange={(playersB) => update({ playersB })}
+        onAddToRoster={(name) => actions.addPlayer(name)}
         roster={roster}
         otherTeamNames={setup.playersA}
       />

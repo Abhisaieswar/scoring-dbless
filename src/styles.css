@@ -475,6 +475,43 @@ label {
 .team-section { margin-bottom: 20px; }
 .team-section h3 { font-size: 15px; margin-bottom: 10px; color: var(--text); }
 
+.players-empty { font-size: 13px; color: var(--text-dim); text-align: center; padding: 8px 0; }
+
+.added-players-list { display: flex; flex-direction: column; gap: 6px; }
+
+.added-player-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.added-player-num {
+  font-size: 12px;
+  color: var(--text-dim);
+  min-width: 18px;
+  font-weight: 600;
+}
+
+.added-player-name { flex: 1; font-size: 14px; }
+
+.player-action-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.player-action-btn.danger { color: var(--danger); }
+
+.autocomplete-suggestion.new-player { color: var(--primary-light); }
+
 .option-list .option-row {
   display: flex;
   align-items: center;

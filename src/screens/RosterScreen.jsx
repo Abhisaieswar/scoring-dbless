@@ -11,7 +11,6 @@ export default function RosterScreen({ onNavigate }) {
   const { actions } = useMatchStore();
   const toast = useToast();
   const [newName, setNewName] = useState('');
-  const [newPhone, setNewPhone] = useState('');
   const [adding, setAdding] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [editingValue, setEditingValue] = useState('');
@@ -19,23 +18,21 @@ export default function RosterScreen({ onNavigate }) {
 
   const handleAdd = async () => {
     const trimmedName = newName.trim();
-    const trimmedPhone = newPhone.trim();
     if (!trimmedName) return;
 
-    // Local roster update is instant (optimistic) — UI stays responsive even if Supabase is slow.
     actions.addPlayer(trimmedName);
 
     setAdding(true);
     const { error } = await supabase
       .from('users')
-      .insert({ name: trimmedName, phone_no: trimmedPhone || null });
+      .insert({ name: trimmedName });
     setAdding(false);
+    setNewName('');
 
     if (error) {
       toast(`Saved locally — cloud sync failed: ${error.message}`);
     } else {
-      setNewName('');
-      setNewPhone('');
+      // setNewName('');
     }
   };
 
@@ -65,27 +62,13 @@ export default function RosterScreen({ onNavigate }) {
       <div className="card">
         <div className="field">
           <label>Add player</label>
-          <input
-            type="text"
-            value={newName}
-            placeholder="Player name"
-            onChange={(e) => setNewName(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') handleAdd();
-            }}
-          />
-        </div>
-        <div className="field">
-          <label>Phone number (optional)</label>
           <div style={{ display: 'flex', gap: 8 }}>
             <input
-              type="tel"
-              value={newPhone}
-              placeholder="e.g. +91 98765 43210"
-              onChange={(e) => setNewPhone(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') handleAdd();
-              }}
+              type="text"
+              value={newName}
+              placeholder="Player name"
+              onChange={(e) => setNewName(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter') handleAdd(); }}
               style={{ flex: 1 }}
             />
             <button
@@ -94,7 +77,7 @@ export default function RosterScreen({ onNavigate }) {
               disabled={adding || !newName.trim()}
               style={{ width: 'auto', padding: '0 16px' }}
             >
-              {adding ? 'Adding…' : 'Add'}
+              {adding ? '…' : 'Add'}
             </button>
           </div>
         </div>
