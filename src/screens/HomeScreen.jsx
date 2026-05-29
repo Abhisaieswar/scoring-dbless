@@ -3,6 +3,7 @@ import { useMatchStore } from '../store/MatchStore.jsx';
 import { VIEWS } from '../App.jsx';
 import MatchListItem from '../components/MatchListItem.jsx';
 import ConfirmModal from '../modals/ConfirmModal.jsx';
+import Header from '../components/Header.jsx';
 
 export default function HomeScreen({ onNavigate }) {
   const { matches, actions } = useMatchStore();
@@ -15,46 +16,37 @@ export default function HomeScreen({ onNavigate }) {
   };
 
   return (
-    <div id="app">
-      <div className="header">
-        <h1>Cricket Scorer</h1>
-        {matches.length > 0 && (
-          <button
-            className="btn-ghost"
-            onClick={() =>
-              setConfirm({
-                title: 'Delete ALL matches?',
-                body: 'All stored match data will be erased from this device.',
-                confirmText: 'Delete All',
-                onConfirm: () => {
-                  actions.clearAll();
-                  setConfirm(null);
-                },
-              })
-            }
-          >
-            Clear All
-          </button>
-        )}
-      </div>
+    <div id="app" className="has-nav">
+      <Header
+        title="Cricket Scorer"
+        right={
+          matches.length > 0 ? (
+            <button
+              className="btn-ghost"
+              onClick={() =>
+                setConfirm({
+                  title: 'Delete ALL matches?',
+                  body: 'All stored match data will be erased from this device.',
+                  confirmText: 'Delete All',
+                  onConfirm: () => {
+                    actions.clearAll();
+                    setConfirm(null);
+                  },
+                })
+              }
+            >
+              Clear All
+            </button>
+          ) : null
+        }
+      />
 
-      <button className="btn-primary" onClick={() => onNavigate(VIEWS.SETUP)}>
-        + New Match
-      </button>
-      <button
-        className="btn-secondary"
-        style={{ width: '100%', marginTop: 8 }}
-        onClick={() => onNavigate(VIEWS.ROSTER)}
-      >
-        👥 Manage Players
-      </button>
-
-      <div style={{ marginTop: 20 }}>
+      <div style={{ marginTop: 4 }}>
         {sorted.length === 0 ? (
           <div className="empty-state">
             <div className="icon">🏏</div>
             <div>No matches yet</div>
-            <div style={{ fontSize: 12, marginTop: 6 }}>Tap "New Match" to begin</div>
+            <div style={{ fontSize: 12, marginTop: 6 }}>Tap + below to start a new match</div>
           </div>
         ) : (
           sorted.map((m) => (

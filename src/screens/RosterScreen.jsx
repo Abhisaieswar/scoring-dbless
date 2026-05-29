@@ -59,8 +59,8 @@ export default function RosterScreen({ onNavigate }) {
   const sorted = [...roster].sort((a, b) => a.name.localeCompare(b.name));
 
   return (
-    <div id="app">
-      <Header title="Manage Players" onBack={() => onNavigate(VIEWS.HOME)} />
+    <div id="app" className="has-nav">
+      <Header title="Players" />
 
       <div className="card">
         <div className="field">

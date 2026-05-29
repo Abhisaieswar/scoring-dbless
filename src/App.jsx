@@ -4,6 +4,7 @@ import SetupScreen from './screens/SetupScreen.jsx';
 import ScoringScreen from './screens/ScoringScreen.jsx';
 import SummaryScreen from './screens/SummaryScreen.jsx';
 import RosterScreen from './screens/RosterScreen.jsx';
+import BottomNav from './components/BottomNav.jsx';
 
 const VIEWS = {
   HOME: 'home',
@@ -62,11 +63,21 @@ export default function App() {
     }
   }, []);
 
-  if (view === VIEWS.SETUP) return <SetupScreen onNavigate={navigate} />;
-  if (view === VIEWS.ROSTER) return <RosterScreen onNavigate={navigate} />;
-  if (view === VIEWS.SCORING) return <ScoringScreen matchId={matchId} onNavigate={navigate} />;
-  if (view === VIEWS.SUMMARY) return <SummaryScreen matchId={matchId} onNavigate={navigate} />;
-  return <HomeScreen onNavigate={navigate} />;
+  const showNav = view === VIEWS.HOME || view === VIEWS.ROSTER;
+
+  let screen;
+  if (view === VIEWS.SETUP) screen = <SetupScreen onNavigate={navigate} />;
+  else if (view === VIEWS.ROSTER) screen = <RosterScreen onNavigate={navigate} />;
+  else if (view === VIEWS.SCORING) screen = <ScoringScreen matchId={matchId} onNavigate={navigate} />;
+  else if (view === VIEWS.SUMMARY) screen = <SummaryScreen matchId={matchId} onNavigate={navigate} />;
+  else screen = <HomeScreen onNavigate={navigate} />;
+
+  return (
+    <>
+      {screen}
+      {showNav && <BottomNav currentView={view} onNavigate={navigate} />}
+    </>
+  );
 }
 
 export { VIEWS };
